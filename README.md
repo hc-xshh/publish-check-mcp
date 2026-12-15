@@ -1,0 +1,76 @@
+# publish-check-mcp
+
+小红书 / 抖音 / 快手 发布前检查的 MCP 服务（stdio）。写完一条图文或视频文案，发之前让它先过一遍：字数、张数、标签、平台上限、广告法极限词。
+
+> 规则来自平台公开入口规则 + 作者一手样本（非平台官方口径）；命中只是线索，回上下文判断。
+
+## 工具
+
+- `check_draft(platform, title, body="", tags=[], image_count=None, duration_seconds=None)` — 输出 **FAIL / WARN / PASS** 清单
+- `platform_limits(platform="")` — 查各平台规格（标题字数、正文长度、图片上限、比例、标签数、发布建议）
+- `check_claims(text)` — 扫广告法极限词与站外引流词，返回命中词 + 上下文
+
+`platform` 可写 `xiaohongshu`（或 `xhs` / `小红书`）、`douyin`（或 `抖音`）、`kuaishou`（或 `快手`）。
+
+## 装法
+
+本地（uv）：
+
+```json
+{
+  "mcpServers": {
+    "publish-check-mcp": {
+      "command": "uvx",
+      "args": ["publish-check-mcp"]
+    }
+  }
+}
+```
+
+魔搭 MCP 广场托管：`https://modelscope.cn/mcp/servers/xiangshanhaha/publish-check-mcp`
+
+## 规则速览
+
+| | 小红书 | 抖音 | 快手 |
+|---|---|---|---|
+| 标题 | ≤12 字为佳（上限 20） | 按搜索意图写 | 短句 + 情绪点 |
+| 正文 | 150–250 字（可接受 120–280） | — | — |
+| 图片 | 推荐 8–10 张，上限 18 | 上限 35 张，单张 ≤50MB | 上限 31 张 |
+| 比例 | 3:4（1080×1440） | 3:4 / 4:3，宽高比 ≤1:2 | 竖屏 1080×1920 |
+| 标签 | 5–6 个 | 2–5 个 | 2–4 个 |
+| 视频 | — | — | ≤1 小时 / ≤12GB / 推荐 1080p；15–60 秒，情感音乐 25–40 秒最稳 |
+
+## 扫出来长什么样
+
+```
+平台：小红书（xiaohongshu）
+结论：有 1 处必须改
+
+❌ FAIL
+- 标题 22 字，超过小红书上上限 20 字 → 压到 ≤12 字。
+
+⚠️ WARN
+- 正文 86 字，短于可接受下限 120 字（推荐 150–250）。
+- 命中 1 个风险词：极限词「最好」 …最好用的省钱法…
+
+✅ PASS
+- 标签 6 个，在建议范围 5–6。
+- 图片 8 张，落在推荐区间 8–10。
+```
+
+## 不是什么
+
+- 不是平台官方审核工具，不保证过审、不保证限流与否。
+- 不代你发布，不碰登录态和浏览器。
+
+## 开发
+
+```bash
+uv build
+uv run publish-check-mcp
+python3 tests/smoke.py
+```
+
+## License
+
+MIT
