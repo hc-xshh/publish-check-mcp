@@ -57,6 +57,32 @@ def main() -> int:
     text = res["result"]["content"][0]["text"]
     print(text[:800])
     ok = ("FAIL" in text) and ("最好" in text) and ("WARN" in text)
+
+    # 新平台（公众号）
+    send({"jsonrpc": "2.0", "id": 4, "method": "tools/call",
+          "params": {"name": "check_draft", "arguments": {
+              "platform": "公众号", "title": "我把一个自动重启脚本关了｜一次误杀复盘",
+              "body": "短正文。"}}})
+    t4 = recv(4)["result"]["content"][0]["text"]
+    print(t4[:300])
+    ok = ok and ("公众号" in t4) and ("｜" in t4)
+
+    # 发布后复盘
+    recs = [
+        {"title": "3个数字看清它", "likes": 820, "image_count": 8, "favorites": 500},
+        {"title": "这个习惯让我多省", "likes": 950, "image_count": 9, "favorites": 690},
+        {"title": "我试了三个月", "likes": 1200, "image_count": 10, "favorites": 880},
+        {"title": "懒人一次整理", "likes": 130, "image_count": 3, "favorites": 40},
+        {"title": "别急着囤", "likes": 210, "image_count": 4, "favorites": 90},
+        {"title": "一年后的真相", "likes": 700, "image_count": 8, "favorites": 430},
+        {"title": "算笔账就明白", "likes": 300, "image_count": 5, "favorites": 110},
+        {"title": "这点我错了", "likes": 1500, "image_count": 9, "favorites": 900},
+    ]
+    send({"jsonrpc": "2.0", "id": 5, "method": "tools/call",
+          "params": {"name": "summarize_performance", "arguments": {"records": recs}}})
+    t5 = recv(5)["result"]["content"][0]["text"]
+    print(t5[:900])
+    ok = ok and ("中位" in t5) and ("按图片张数" in t5) and ("8–10 张" in t5)
     print("SMOKE_OK" if ok else "SMOKE_FAIL")
     p.terminate()
     return 0 if ok else 1

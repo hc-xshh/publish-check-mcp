@@ -1,7 +1,7 @@
 [project]
 name = "publish-check-mcp"
-version = "0.1.0"
-description = "MCP server: pre-publish checks for Xiaohongshu / Douyin / Kuaishou drafts (title, length, tags, limits, ad-law words)"
+version = "0.2.0"
+description = "MCP server: pre-publish checks and post-publish stats for Xiaohongshu / Douyin / Kuaishou / WeChat / Zhihu / Bilibili"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
