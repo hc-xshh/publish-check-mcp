@@ -29,14 +29,14 @@
 ```
 
 魔搭 MCP 广场托管（streamable HTTP，免费）：<https://modelscope.cn/mcp/servers/xiangshanhaha/publish-check-mcp>
-接入地址：`https://mcp.api-inference.modelscope.net/dc61a67022cf40/mcp`
+接入地址：`https://mcp.api-inference.modelscope.net/a5662382e13941/mcp`
 
 ```json
 {
   "mcpServers": {
     "publish-check-mcp": {
       "type": "streamable_http",
-      "url": "https://mcp.api-inference.modelscope.net/dc61a67022cf40/mcp"
+      "url": "https://mcp.api-inference.modelscope.net/a5662382e13941/mcp"
     }
   }
 }
